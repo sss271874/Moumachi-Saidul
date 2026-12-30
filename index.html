@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>Dev Saidul Mm Helper</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314141c'/%3E%3Cpath d='M18 44V20h10c8 0 14 4.5 14 12s-6 12-14 12H18zm8-6h2c4.5 0 7.5-2.2 7.5-6s-3-6-7.5-6h-2v12z' fill='%2322d6ff'/%3E%3Ccircle cx='47' cy='21' r='5' fill='%2335d99a'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("websiteTheme");
+        var lang = localStorage.getItem("websiteLanguage");
+        if (lang === "en" || lang === "bn") document.documentElement.lang = lang;
+        if (theme === "light") {
+          document.documentElement.classList.add("light-boot");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#f5f6fa");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="preconnect" href="https://nmxkmhtlkvzrwqhtklbk.supabase.co" crossorigin />
+  <link rel="stylesheet" href="style.css?v=3.0" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js?v=3.0"></script>
+  <script defer src="script.js?v=3.1"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo">Dev Saidul Mm Helper</div>
+      <span class="brand-badge" data-en="10-Phase Workspace" data-bn="১০-Phase Workspace">১০-Phase Workspace</span>
+    </div>
+    <div class="header-controls">
+      <button id="languageToggle" class="control-btn" type="button">English</button>
+      <button id="themeToggle" class="control-btn" type="button">☀️ Light Mode</button>
+    </div>
+  </header>
+
+  <section class="auth-panel" aria-label="Cloud account">
+    <div class="auth-copy">
+      <strong data-en="☁️ Cloud Account" data-bn="☁️ Cloud Account">☁️ Cloud Account</strong>
+      <span id="authStatus">Sign in to sync files across devices.</span>
+    </div>
+    <form id="authForm" class="auth-form">
+      <input id="authEmail" type="email" placeholder="Email" autocomplete="username" required />
+      <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" minlength="6" required />
+      <button id="signInButton" class="control-btn" type="submit" data-en="Login" data-bn="Login">Login</button>
+      <button id="signUpButton" class="control-btn" type="button" data-en="Create account" data-bn="Create account">Create account</button>
+      <button id="signOutButton" class="control-btn" type="button" hidden data-en="Logout" data-bn="Logout">Logout</button>
+    </form>
+  </section>
+
+  <main class="workspace-main">
+    <!-- 1. INPUT (1–10): Picture Storage only per phase -->
+    <section class="workspace-section input-section" id="inputSection" aria-label="Input phases 1 to 10">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-kicker">01</span>
+          <div class="section-heading-copy">
+            <h2 data-en="Input (1–10)" data-bn="Input (১–১০)">Input (১–১০)</h2>
+            <p data-en="Upload pictures for each phase (1, 2, 3... up to 10)" data-bn="প্রতিটি Phase (১, ২, ৩... ১০)-এর জন্য আলাদা আলাদা ছবি দিন">প্রতিটি Phase (১, ২, ৩... ১০)-এর জন্য আলাদা আলাদা ছবি দিন</p>
+          </div>
+          <span class="section-summary-badge" id="inputSummaryBadge">0</span>
+        </div>
+        <div class="section-nav">
+          <button id="inputScrollLeftBtn" class="nav-arrow-btn" type="button" aria-label="Scroll inputs left" title="Scroll inputs left">←</button>
+          <div id="inputNavPills" class="phase-nav-pills" aria-label="Quick jump to input phase"></div>
+          <button id="inputScrollRightBtn" class="nav-arrow-btn" type="button" aria-label="Scroll inputs right" title="Scroll inputs right">→</button>
+        </div>
+      </div>
+
+      <div class="board-viewport" id="inputViewport">
+        <div class="phase-track" id="inputPhaseTrack">
+          <!-- Input Phases 1–10 are rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FIXED SHARED CONTROLS (Single instance working for ALL phases 1–10) -->
+    <section class="workspace-section shared-controls-section" id="sharedControlsSection" aria-label="Shared Document Storage, AI Prompt and Generate">
+      <div class="shared-section-header">
+        <div class="section-title-group">
+          <span class="section-kicker accent">02</span>
+          <div class="section-heading-copy">
+            <h2 data-en="Shared OpenRouter AI Controls (All Phases)" data-bn="সকল Phase (১–১০)-এর জন্য Fixed OpenRouter Controls">সকল Phase (১–১০)-এর জন্য Fixed OpenRouter Controls</h2>
+            <p data-en="Stays once here and works for every Input & Output phase (1–10)." data-bn="নিচের ৩টি সেকশন একবারই থাকবে এবং সব Input ও Output Phase (১–১০)-এর জন্য কাজ করবে।">নিচের ৩টি সেকশন একবারই থাকবে এবং সব Input ও Output Phase (১–১০)-এর জন্য কাজ করবে।</p>
+          </div>
+        </div>
+        <span class="shared-fixed-pill" data-en="Fixed ×1 • Applies to 1–10" data-bn="Fixed ×১ • সব Phase-এ কাজ করে">Fixed ×১ • সব Phase-এ কাজ করে</span>
+      </div>
+
+      <!-- Document Storage (fixed once, works for OpenRouter AI across all phases) -->
+      <div class="shared-card" id="documentStorageCard">
+        <div class="shared-card-header">
+          <div class="block-heading">
+            <h3 data-en="Document Storage" data-bn="Document Storage">Document Storage</h3>
+            <span class="work-for-badge" data-en="Works for OpenRouter AI (All Phases)" data-bn="OpenRouter AI-এর জন্য (সব Phase)">OpenRouter AI-এর জন্য (সব Phase)</span>
+          </div>
+        </div>
+        <div id="sharedDocumentSlot"></div>
+      </div>
+
+      <!-- AI Prompt or Direction (fixed once, works for OpenRouter AI across all phases) -->
+      <div class="shared-card" id="promptStorageCard">
+        <div class="shared-card-header">
+          <div class="block-heading">
+            <h3 data-en="AI Prompt or Direction" data-bn="AI Prompt or Direction">AI Prompt or Direction</h3>
+            <span class="work-for-badge" data-en="Works for OpenRouter AI (All Phases)" data-bn="OpenRouter AI-এর জন্য (সব Phase)">OpenRouter AI-এর জন্য (সব Phase)</span>
+          </div>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-header">
+            <span data-en="Global Instructions for OpenRouter AI" data-bn="OpenRouter AI-এর জন্য সাধারণ নির্দেশনা">OpenRouter AI-এর জন্য সাধারণ নির্দেশনা</span>
+            <span id="saveStatus" class="save-status">● সংরক্ষিত</span>
+          </div>
+          <textarea
+            id="promptInput"
+            class="prompt-input"
+            data-placeholder-en="Write your instructions here (applies to every phase 1–10)..."
+            data-placeholder-bn="এখানে আপনার নির্দেশনা লিখুন (সব Phase ১–১০ এর জন্য প্রযোজ্য)..."
+            placeholder="এখানে আপনার নির্দেশনা লিখুন (সব Phase ১–১০ এর জন্য প্রযোজ্য)..."
+          ></textarea>
+          <div class="prompt-footer">
+            <span id="characterCount" class="character-count">০ অক্ষর</span>
+            <button id="clearPrompt" class="clear-btn" type="button" data-en="Clear Prompt" data-bn="Clear Prompt">Clear Prompt</button>
+          </div>
+        </div>
+        <div id="promptStatus" class="status-message" role="status"></div>
+      </div>
+
+      <!-- ✨ Generate with OpenRouter AI (fixed once, generates 1-to-1 outputs) -->
+      <div class="generate-bar" id="generateBar">
+        <div class="generate-bar-copy">
+          <div class="generate-title-row">
+            <strong data-en="1-to-1 Output Generation" data-bn="১টির জন্য ১টি Output তৈরি">১টির জন্য ১টি Output তৈরি</strong>
+            <span id="generateQueueHint" class="queue-hint">Input 1 → Output 1</span>
+          </div>
+          <span id="aiStatus" class="ai-status" role="status">Ready</span>
+        </div>
+        <button id="generateOutput" class="generate-btn" type="button">✨ Generate with OpenRouter AI</button>
+      </div>
+    </section>
+
+    <!-- 3. OUTPUT (1–10): 1-to-1 results for Input Phases -->
+    <section class="workspace-section output-section" id="outputSection" aria-label="Output phases 1 to 10">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-kicker success">03</span>
+          <div class="section-heading-copy">
+            <h2 data-en="Output (1–10)" data-bn="Output (১–১০)">Output (১–১০)</h2>
+            <p data-en="One output phase per input picture phase (1 → 1, 2 → 2, 3 → 3...)" data-bn="প্রতিটি Input Picture Phase-এর জন্য আলাদা Output (১ → ১, ২ → ২, ৩ → ৩...)">প্রতিটি Input Picture Phase-এর জন্য আলাদা Output (১ → ১, ২ → ২, ৩ → ৩...)</p>
+          </div>
+          <span class="section-summary-badge success" id="outputSummaryBadge">0/10</span>
+        </div>
+        <div class="section-nav">
+          <button id="outputScrollLeftBtn" class="nav-arrow-btn" type="button" aria-label="Scroll outputs left" title="Scroll outputs left">←</button>
+          <div id="outputNavPills" class="phase-nav-pills" aria-label="Quick jump to output phase"></div>
+          <button id="outputScrollRightBtn" class="nav-arrow-btn" type="button" aria-label="Scroll outputs right" title="Scroll outputs right">→</button>
+        </div>
+      </div>
+
+      <div class="board-viewport" id="outputViewport">
+        <div class="phase-track" id="outputPhaseTrack">
+          <!-- Output Phases 1–10 are rendered by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1186 @@
+/* =========================================
+   01. GLOBAL SETTINGS & THEME VARIABLES
+========================================= */
+
+:root {
+  --bg: #0b0b0f;
+  --surface: #14141c;
+  --surface-elevated: #191923;
+  --surface-soft: #1f1f2b;
+  --border: #2c2c38;
+  --border-strong: #3f4354;
+  --text: #f5f7fb;
+  --text-muted: #9ca3b5;
+  --text-soft: #7f8699;
+  --accent: #22d6ff;
+  --accent-bg: #122430;
+  --accent-border: #204c61;
+  --primary: #2269cf;
+  --primary-hover: #2d78e6;
+  --danger: #e63750;
+  --danger-hover: #c9243c;
+  --success: #35d99a;
+  --warning: #ffbf47;
+  --error: #ff647c;
+  --input-bg: #101017;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+html.light-boot body,
+body.light {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #f6f8fc;
+  --surface-soft: #edf1f7;
+  --border: #d8dee8;
+  --border-strong: #bec7d5;
+  --text: #12151e;
+  --text-muted: #556070;
+  --text-soft: #6e7889;
+  --accent: #0284c7;
+  --accent-bg: #e7f5fc;
+  --accent-border: #bae6fd;
+  --input-bg: #ffffff;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Noto Sans Bengali", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* =========================================
+   02. NAVBAR
+========================================= */
+
+.navbar {
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.control-btn:hover {
+  opacity: 0.85;
+  border-color: var(--accent);
+}
+
+/* =========================================
+   03. CLOUD ACCOUNT PANEL
+========================================= */
+
+.auth-panel {
+  margin: 12px 20px 0;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.auth-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.auth-copy span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.auth-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.auth-form input {
+  min-width: 175px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: var(--accent);
+}
+
+/* =========================================
+   04. WORKSPACE SECTIONS & SHARED CONTROLS
+========================================= */
+
+.workspace-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 20px 44px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.workspace-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.section-header,
+.shared-section-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.section-kicker {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.section-kicker.success {
+  color: var(--success);
+  border-color: rgba(53, 217, 154, 0.4);
+  background: rgba(53, 217, 154, 0.12);
+}
+
+.section-heading-copy {
+  min-width: 0;
+}
+
+.section-heading-copy h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.section-heading-copy p {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.section-summary-badge,
+.shared-fixed-pill,
+.work-for-badge,
+.queue-hint {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.section-summary-badge.success {
+  color: var(--success);
+  border-color: rgba(53, 217, 154, 0.45);
+  background: rgba(53, 217, 154, 0.12);
+}
+
+.work-for-badge {
+  font-size: 10.5px;
+  padding: 3px 9px;
+  color: var(--text-muted);
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
+
+.shared-controls-section {
+  border-color: var(--accent-border);
+}
+
+.shared-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shared-card + .shared-card {
+  border-top: 1px solid var(--border);
+}
+
+.shared-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shared-card .block-heading {
+  flex-wrap: wrap;
+}
+
+.shared-card .block-heading h3 {
+  font-size: 15px;
+}
+
+.shared-card .upload-box {
+  min-height: 114px;
+  padding: 14px 16px;
+}
+
+.generate-bar {
+  padding: 16px 18px;
+  border-top: 1px solid var(--accent-border);
+  background: linear-gradient(135deg, rgba(34, 105, 207, 0.11) 0%, rgba(34, 214, 255, 0.08) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.generate-bar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.generate-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.generate-title-row strong {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.queue-hint {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+
+.queue-hint.is-empty {
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+}
+
+.generate-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 24px;
+  background: linear-gradient(135deg, #2269cf 0%, #0ea5e9 100%);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+  transition: filter 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+}
+
+.generate-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ai-status {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.section-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.nav-arrow-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--text);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-arrow-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.phase-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  min-width: 0;
+}
+
+.nav-pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.nav-pill.has-items {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.nav-pill.output-pill.has-items {
+  border-color: rgba(53, 217, 154, 0.45);
+  background: rgba(53, 217, 154, 0.12);
+  color: var(--success);
+}
+
+.nav-pill.is-error {
+  border-color: rgba(255, 100, 124, 0.55);
+  color: var(--error);
+}
+
+/* =========================================
+   05. HORIZONTAL PHASE TRACKS (1–10)
+========================================= */
+
+.board-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 16px 18px 20px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.board-viewport::-webkit-scrollbar {
+  height: 10px;
+}
+
+.board-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board-viewport::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+}
+
+.phase-track {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  width: max-content;
+}
+
+.phase-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px;
+  flex-shrink: 0;
+  scroll-margin-left: 18px;
+}
+
+.input-phase-compact {
+  width: 315px;
+}
+
+.output-phase-card {
+  width: 365px;
+}
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.phase-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.phase-number {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.output-phase-card .phase-number {
+  color: var(--success);
+  border-color: rgba(53, 217, 154, 0.35);
+  background: rgba(53, 217, 154, 0.1);
+}
+
+.phase-title-wrap {
+  min-width: 0;
+}
+
+.phase-title-wrap h2 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.phase-title-wrap p {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.phase-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--surface-elevated);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.phase-badge.generating {
+  color: var(--warning);
+  border-color: rgba(255, 191, 71, 0.45);
+  background: rgba(255, 191, 71, 0.1);
+}
+
+.phase-badge.done {
+  color: var(--success);
+  border-color: rgba(53, 217, 154, 0.45);
+  background: rgba(53, 217, 154, 0.1);
+}
+
+.phase-badge.error {
+  color: var(--error);
+  border-color: rgba(255, 100, 124, 0.5);
+  background: rgba(255, 100, 124, 0.1);
+}
+
+/* =========================================
+   06. SUB-SECTIONS INSIDE INPUT PHASES
+========================================= */
+
+.phase-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phase-block + .phase-block {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.block-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-heading h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.block-heading span {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+.upload-box {
+  min-height: 138px;
+  padding: 16px 12px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface-elevated);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload-box:hover,
+.upload-box.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.upload-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.upload-box strong {
+  font-size: 14px;
+}
+
+.upload-box span {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.upload-box .file-types {
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.upload-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.upload-info span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.clear-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.clear-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status-message {
+  min-height: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.status-message.is-error {
+  color: var(--error);
+}
+
+/* =========================================
+   07. PICTURE GRID (COMPACT PER COLUMN)
+========================================= */
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.image-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  min-width: 0;
+}
+
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  background: var(--surface-soft);
+}
+
+.image-number {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.image-name {
+  padding: 6px 8px;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-image {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.remove-image:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.remove-image:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* =========================================
+   08. DOCUMENT LIST (SHARED — ALL PHASES)
+========================================= */
+
+.document-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+
+.document-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.document-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-soft);
+  border-radius: 7px;
+  font-size: 17px;
+}
+
+.document-details {
+  min-width: 0;
+}
+
+.document-name {
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.document-size {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.document-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.document-btn {
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.document-btn:hover:not(:disabled) {
+  opacity: 0.82;
+}
+
+.document-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.download-btn {
+  background: var(--primary);
+}
+
+.delete-btn {
+  background: var(--danger);
+}
+
+/* =========================================
+   09. AI PROMPT CARD (SHARED — ALL PHASES)
+========================================= */
+
+.prompt-card {
+  width: 100%;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.prompt-header {
+  min-height: 40px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.save-status {
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.save-status.saving {
+  color: var(--warning);
+}
+
+.save-status.error {
+  color: var(--error);
+}
+
+.prompt-input {
+  display: block;
+  width: 100%;
+  min-height: 136px;
+  padding: 12px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.prompt-input::placeholder {
+  color: var(--text-soft);
+}
+
+.prompt-footer {
+  min-height: 40px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.character-count {
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+/* =========================================
+   10. OUTPUT PHASE CARDS (1–10)
+========================================= */
+
+.output-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.output-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.output-field label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.output-control-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.output-value {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.output-value:focus {
+  border-color: var(--accent);
+}
+
+.field-copy-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  min-width: 58px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.field-copy-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.field-copy-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.output-array-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.output-subheading {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.output-phase-status {
+  min-height: 15px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.output-phase-status.is-error {
+  color: var(--error);
+}
+
+.copy-all-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.copy-all-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-all-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.copy-all-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.copy-all-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.copy-status {
+  color: var(--success);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.copy-status.is-error {
+  color: var(--error);
+}
+
+/* Subtle contrast for upload boxes inside elevated input phase cards */
+.phase-column .upload-box {
+  background: var(--surface);
+}
+
+.phase-column .image-card {
+  background: var(--surface);
+}
+
+/* =========================================
+   11. RESPONSIVE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .auth-panel {
+    margin: 10px 12px 0;
+    padding: 10px 12px;
+  }
+
+  .auth-form {
+    width: 100%;
+  }
+
+  .auth-form input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .workspace-main {
+    padding: 12px 12px 32px;
+    gap: 14px;
+  }
+
+  .section-header,
+  .shared-section-header,
+  .shared-card,
+  .generate-bar {
+    padding: 12px;
+  }
+
+  .section-nav {
+    width: 100%;
+  }
+
+  .generate-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .board-viewport {
+    padding: 12px 12px 16px;
+  }
+
+  .input-phase-compact {
+    width: 84vw;
+    max-width: 315px;
+  }
+
+  .output-phase-card {
+    width: 88vw;
+    max-width: 365px;
+  }
+}
